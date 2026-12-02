@@ -21,7 +21,7 @@ def nhap_ma(data):
     """MaKH: dạng KH + 3 chữ số, không trùng."""
     while True:
         ma = input("Mã khách hàng (VD: KH001): ").strip().upper()
-        if len(ma) != 5 or ma[:2] != "KH" or not ma[2:].isdigit():
+        if ma[:2] != "KH" or not ma[2:].isdigit():
             print("Sai! Mã phải có dạng KH + 3 chữ số.")
         elif tim_vi_tri(data, ma) != -1:
             print("Sai! Mã khách hàng đã tồn tại.")
