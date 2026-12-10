@@ -255,24 +255,34 @@ def xoa_khach_hang():
 # ---------- c. CẬP NHẬT THÔNG TIN KHÁCH HÀNG ----------
 def cap_nhat_khach_hang():
     data = doc_du_lieu()
-    ma = input("Nhập mã khách hàng cần cập nhật: ").strip().upper()
-    vi_tri = tim_vi_tri(data, ma)
-    if vi_tri == -1:
-        print("Không tìm thấy khách hàng với mã này.")
+    ma = input("Nhập mã KH cần cập nhật (Enter để hủy): ").strip().upper()
+    while ma != "" and tim_vi_tri(data, ma) == -1:
+        ma = input("Không tìm thấy. Nhập lại (Enter để hủy): ").strip().upper()
+    if ma == "":
         return
-    in_khach(data[vi_tri])
-    print("Nhập thông tin mới (mã khách hàng giữ nguyên):")
-    data[vi_tri] = {
-        "MaKH": ma,
-        "HoTen": nhap_ten(),
-        "CCCD_HC": nhap_cccd(data, ma),
-        "SDT": nhap_sdt(),
-        "Email": nhap_email(),
-        "DiaChi": nhap_khong_rong("Địa chỉ"),
-        "QuocTich": nhap_quoc_tich(),
-    }
+    kh = data[tim_vi_tri(data, ma)]
+    in_khach(kh)
+    while True:
+        chon = input("\nSửa: 1.Họ tên 2.CCCD 3.SĐT 4.Email 5.Địa chỉ 6.Quốc tịch 0.Lưu: ").strip()
+        if chon == "1":
+            kh["HoTen"] = nhap_ten()
+        elif chon == "2":
+            kh["CCCD_HC"] = nhap_cccd(data, ma)
+        elif chon == "3":
+            kh["SDT"] = nhap_sdt()
+        elif chon == "4":
+            kh["Email"] = nhap_email()
+        elif chon == "5":
+            kh["DiaChi"] = nhap_khong_rong("Địa chỉ")
+        elif chon == "6":
+            kh["QuocTich"] = nhap_quoc_tich()
+        elif chon == "0":
+            break
+        else:
+            print("Lựa chọn không hợp lệ!")
     ghi_du_lieu(data)
     print("Đã cập nhật khách hàng", ma)
+    in_khach(kh)
 
 
 # ---------- d. TÌM KIẾM THÔNG TIN KHÁCH HÀNG ----------
